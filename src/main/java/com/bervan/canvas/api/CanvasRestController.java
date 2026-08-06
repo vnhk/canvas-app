@@ -54,7 +54,9 @@ public class CanvasRestController extends BaseOwnedController<Canvas, UUID> {
     @PutMapping("/{id}")
     public ResponseEntity<?> updateCanvas(@PathVariable UUID id, @RequestBody UpdateCanvasRequest req) {
         req.setId(id);
-        return super.update(req);
+        // The frontend saves single fields at a time (autosave content, rename, re-category),
+        // so this must validate/apply only the fields actually sent — not require the full DTO.
+        return super.patchUpdate(req);
     }
 
     @DeleteMapping("/{id}")
