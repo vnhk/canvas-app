@@ -28,19 +28,9 @@ public class CanvasService extends BaseService<UUID, Canvas> {
         repository.saveAll(data);
     }
 
-    public Canvas save(Canvas canvas) {
-        return repository.save(canvas);
-    }
-
     @PostFilter("(T(com.bervan.common.service.AuthService).hasAccess(filterObject.owners))")
     public List<Canvas> loadByName(String canvasName) {
         return repository.findByNameAndDeletedFalseAndOwnersId(canvasName, AuthService.getLoggedUserId());
-    }
-
-    @Override
-    public void delete(Canvas item) {
-        item.setDeleted(true);
-        save(item);
     }
 
     @PostFilter("(T(com.bervan.common.service.AuthService).hasAccess(filterObject.owners))")
